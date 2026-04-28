@@ -1,0 +1,677 @@
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Full Screen Container */
+.desktop-story-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.8s ease-in-out, color 0.8s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- THEMES (High Contrast Updates) --- */
+.theme-intro { background: #0f172a; color: #ffffff; }
+.theme-nature { background: linear-gradient(135deg, #1e3a8a, #172554); color: #ffffff; }
+.theme-modules { background: #f1f5f9; color: #0f172a; } /* Light theme */
+.theme-interviews { background: linear-gradient(135deg, #581c87, #3b0764); color: #ffffff; }
+.theme-v1 { background: #18181b; color: #ffffff; }
+.theme-v2 { background: linear-gradient(135deg, #9f1239, #e11d48); color: #ffffff; }
+.theme-health { background: #f0fdf4; color: #022c22; } /* Light theme */
+.theme-outro { background: #000000; color: #e0e7ff; }
+
+/* --- PROGRESS BARS --- */
+.progress-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 32px;
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+
+.progress-track {
+  height: 6px;
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+/* Dark progress tracks for light themes */
+.theme-modules .progress-track,
+.theme-health .progress-track {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: currentColor; 
+  width: 0%;
+}
+
+.progress-fill.completed { width: 100%; }
+.progress-fill.active { animation: fillProgress linear forwards; }
+.progress-fill.paused { animation-play-state: paused !important; }
+
+@keyframes fillProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* --- PLAY/PAUSE BUTTON --- */
+.pause-button {
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pause-button:hover { background: rgba(255, 255, 255, 0.25); }
+.pause-button:active { transform: scale(0.95); }
+
+/* Play/Pause Button for Light Themes */
+.theme-modules .pause-button,
+.theme-health .pause-button {
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.05);
+}
+.theme-modules .pause-button:hover,
+.theme-health .pause-button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* --- CLICK ZONES --- */
+.click-zones {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: 40;
+}
+.zone { height: 100%; cursor: pointer; }
+.prev-zone { width: 30%; } 
+.next-zone { width: 70%; } 
+
+/* --- TYPOGRAPHY (Opacities fixed for readability) --- */
+.slide-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Back to perfectly centered */
+  height: 100%;
+  width: 100%;
+  padding-top: 80px; 
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-wrapper {
+  max-width: 1200px; /* Made the container significantly wider */
+  margin: 0 auto;
+  text-align: center;
+  width: 100%;
+  padding: 0 40px; /* Keeps it from touching the screen edges */
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 1rem;
+  font-weight: 800; /* Increased font weight */
+  opacity: 0.85; /* Increased opacity */
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+.subtitle {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 400; /* Increased font weight */
+  line-height: 1.4;
+  opacity: 0.95; /* Increased opacity */
+}
+
+.body-text {
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* --- GRID CARDS (Fixed for Light vs Dark Themes) --- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1rem; /* Tighter gap between cards */
+  margin-top: 1rem;
+  width: 100%;
+}
+
+/* Default styling for Dark Themes */
+.grid-card {
+  background: rgba(255, 255, 255, 0.4); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem 1.5rem; /* Tighter padding inside the card */
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  text-align: center; 
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 3 COLUMN GRID FOR 6 VALUES --- */
+.info-grid.grid-3-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 1.5rem;
+}
+
+/* Update the card text slightly for these specific value definitions */
+.grid-card h3 {
+  color: #0f172a;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.1);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+/* Override styling for Light Themes */
+.theme-modules .grid-card,
+.theme-health .grid-card {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.grid-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1; /* Tells it to span across both columns */
+  justify-self: center; /* Centers it horizontally */
+  width: calc(50% - 0.75rem); /* Keeps it the exact same width as the other cards */
+}
+
+.grid-card h3 {
+  font-size: 0.95rem; /* Smaller header */
+  font-weight: 700;
+  color: #0f172a; 
+  margin-bottom: 0.25rem; /* Pulled the text closer to the header */
+}
+
+.grid-card p {
+  font-size: 0.85rem; /* Smaller body text */
+  color: #334155; 
+  line-height: 1.35; /* Tighter line spacing */
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* --- PAUSE ANIMATION --- */
+.progress-fill.paused {
+  animation-play-state: paused !important; /* Freezes the loading bar */
+}
+
+/* --- PLAY/PAUSE BUTTON --- */
+.pause-button {
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  z-index: 60; /* Above everything else */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.pause-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pause-button:active {
+  transform: scale(0.95);
+}
+
+/* Make sure the text on light themes adjusts */
+.theme-modules .pause-button,
+.theme-health .pause-button {
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.05);
+}
+.theme-modules .pause-button:hover,
+.theme-health .pause-button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Force all text elements to obey the active theme's color */
+.title, 
+.subtitle, 
+.body-text, 
+.eyebrow, 
+.grid-card h3, 
+.grid-card p {
+  color: inherit !important;
+}
+
+
+/* For smaller screens, let it stretch full width */
+@media (max-width: 768px) {
+  .info-grid > .grid-card:last-child:nth-child(odd) {
+    max-width: 100%;
+  }
+}
+@media (min-width: 768px) {
+  .dropdown-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+/* --- REAL-ELEMENT SPOTLIGHT TUTORIAL STYLES --- */
+
+/* 1. The Dark Background */
+.tutorial-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 100; /* Darkens everything below 100 */
+}
+
+/* 2. The Highlight Class (Pulls real elements above the dark background) */
+.tutorial-highlight {
+  /* REMOVED the position: relative !important; so absolute items stay in place */
+  z-index: 101 !important; /* Above the backdrop */
+  pointer-events: none; /* Stops user from clicking them while reading the tutorial */
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.5) !important;
+  border-radius: 12px; /* Smooth edges for the glow */
+}
+
+/* Special adjustments for specific highlighted items */
+.pause-button.tutorial-highlight {
+  border-radius: 99px; /* Keep pill shape */
+}
+
+.progress-container.tutorial-highlight {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 24px;
+  border-radius: 0;
+  box-shadow: none !important; /* Glow looks messy on the full top bar */
+}
+
+/* Lift the entire click-zones container above the backdrop during Step 2 */
+.click-zones.active-tutorial-layer {
+  z-index: 101; 
+}
+
+/* 3. Reveal the Invisible Click Zones for Step 2 */
+.show-zone-outline {
+  background: rgba(255, 255, 255, 0.1) !important; /* Brighter background */
+  border: 4px dashed rgba(255, 255, 255, 0.8) !important; /* Brighter dashed line */
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.1) !important; /* Soft white glow */
+  margin: 16px; 
+  height: calc(100% - 32px); 
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make the text bigger, brighter, and add a shadow so it pops */
+.prev-zone.show-zone-outline::after {
+  content: "Tap Left to go Back";
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 900;
+  opacity: 1;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5); 
+}
+
+.next-zone.show-zone-outline::after {
+  content: "Tap Right to Advance";
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 900;
+  opacity: 1;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Add text inside the real zones dynamically using CSS pseudo-elements! */
+.prev-zone.show-zone-outline::after {
+  content: "Tap Left to go Back";
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+.next-zone.show-zone-outline::after {
+  content: "Tap Right to Advance";
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* 4. Tooltip Dialog Boxes */
+.tooltip-container {
+  position: absolute;
+  inset: 0;
+  z-index: 102; /* Above the highlighted elements */
+  pointer-events: none; /* Let clicks pass through except on the tooltip itself */
+}
+
+.tut-tooltip {
+  position: absolute;
+  background: #480468;
+  color: rgb(255, 250, 250);
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.137);
+  width: 90%;
+  max-width: 380px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+  pointer-events: auto; /* Re-enable clicking for the tooltip button */
+  animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tut-top { top: 120px; right: 32px; }
+.tut-center { 
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translate(-50%, -40%) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.tut-top {
+  transform: none; 
+  animation: popInRight 0.4s ease forwards;
+}
+
+@keyframes popInRight {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tut-tooltip h3 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tut-tooltip p {
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.tut-tooltip button {
+  background: white;
+  color: #0f172a;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.tut-tooltip button:hover { transform: translateY(-2px); }
+
+/* --- MUSIC TOGGLE BUTTON --- */
+.music-button {
+  position: absolute;
+  top: 40px;
+  right: 140px; /* Pushed to the left of the Pause button */
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.music-button:hover { background: rgba(255, 255, 255, 0.25); }
+.music-button:active { transform: scale(0.95); }
+
+/* Ensure text color adapts on light themes */
+.theme-modules .music-button,
+.theme-health .music-button {
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.theme-modules .music-button:hover,
+.theme-health .music-button:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Fix rounded corners if it gets highlighted by the tutorial */
+.music-button.tutorial-highlight {
+  border-radius: 99px;
+}
+
+/* --- WORLDVIEW CLOSING SLIDE --- */
+.worldview-container {
+  max-width: 850px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 3rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  text-align: left;
+}
+
+.worldview-subtitle {
+  font-size: 1.5rem;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  border-bottom: 2px solid #cbd5e1;
+  padding-bottom: 0.75rem;
+}
+
+.worldview-text {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #334155;
+  margin-bottom: 1.5rem;
+}
+
+.worldview-footer {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.status-badge, .version-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.status-badge {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.version-badge {
+  background: transparent;
+  color: #0f172a;
+  border: 1px solid #0f172a;
+}
+
+/* --- HEALTH THEME SPECIFICS --- */
+.desktop-story-container.theme-health {
+  background-color: #f0fdf4; /* Very pale, calming mint/health green */
+  transition: background-color 0.8s ease;
+}
+
+.theme-health .manifesto-quote {
+  color: #166534; /* Deep forest green */
+}
+
+.theme-health .manifesto-section {
+  background: rgba(255, 255, 255, 0.8);
+  border-left: 5px solid #22c55e; /* Vibrant health green */
+  box-shadow: 0 10px 25px rgba(22, 101, 52, 0.05);
+}
+
+.theme-health .manifesto-section h4 {
+  color: #166534;
+  border-bottom: 2px solid rgba(22, 101, 52, 0.1);
+}
+
+.theme-health .manifesto-list li::before {
+  content: "•";
+  color: #22c55e;
+  font-size: 1.5rem;
+  top: -4px;
+}
+
+.theme-health .manifesto-list li {
+  color: #374151;
+}
+
+/* --- THE MANIFESTO OVERHAUL --- */
+.manifesto-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers the container itself */
+  width: 100%;
+}
+
+/* Fix the quote so it doesn't get smashed */
+.manifesto-quote {
+  font-size: 1.4rem;
+  font-style: italic;
+  color: #166534; /* Green for health */
+  margin: 1rem 0 2rem 0;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+/* The "Health Intention" text needs to be smaller to fit */
+.manifesto-container .body-text {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto 2.5rem auto;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+/* Force the columns to stay side-by-side */
+.manifesto-split {
+  display: flex;
+  flex-direction: row; /* Force horizontal */
+  gap: 2rem;
+  width: 100%;
+  justify-content: center;
+  align-items: stretch; /* Makes cards equal height */
+}
+
+.manifesto-section {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  text-align: left; /* THIS FIXES THE BULLET ALIGNMENT */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.manifesto-section h4 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.25rem;
+  color: #166534;
+  border-bottom: 1px solid rgba(22, 101, 52, 0.2);
+  padding-bottom: 0.5rem;
+}
+
+.manifesto-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.manifesto-list li {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.4;
+  color: #334155;
+  text-align: left; /* Double-ensures text doesn't center */
+}
+
+.manifesto-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
